@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Coffee Brand</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica', sans-serif;
+      background: #f7f5f2;
+      color: #333;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid #ddd;
+    }
+
+    /* 左側ロゴ */
+    .logo {
+      height: 36px;
+      width: auto;
+    }
+
+    /* 右側メニュー */
+    .nav-right {
+      display: flex;
+      gap: 20px;
+      white-space: nowrap; /* ← 折り返し防止 */
+    }
+
+    .nav-right a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+
+    /* スマホ最適化 */
+    @media (max-width: 600px) {
+      .nav-right {
+        gap: 12px;
+      }
+      .nav-right a {
+        font-size: 14px;
+      }
+      .logo {
+        height: 30px;
+      }
+    }
+
+    /* --- Sections --- */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      background: url('assets/hero.jpg') center/cover no-repeat;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .section-img {
+      width: 80%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+    }
+
+    .shop-link {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #6b4f3b;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    .shop-link:hover {
+      background: #8b6a4f;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-left">
+      <!-- ロゴ画像を assets/logo.png に置いてください -->
+      <img src="assets/logo.png" class="logo" alt="Logo">
+    </div>
+
+    <div class="nav-right">
+      <a href="#about">About us</a>
+      <a href="#contact">Contact</a>
+      <a href="#beans">Beans</a>
+      <a href="#roaster">Roaster</a>
+      <a href="#shop">Shop</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 style="font-size: 48px;">Your Coffee Brand</h1>
+    <p>Freshly roasted. Sustainably sourced. Crafted in Yokohama.</p>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <img src="assets/about.jpg" class="section-img" alt="">
+    <h2>About Us</h2>
+    <p>私たちはタイ産スペシャルティコーヒーを日本へ届けるロースターです。</p>
+  </section>
+
+  <!-- Beans -->
+  <section id="beans">
+    <img src="assets/beans.jpg" class="section-img" alt="">
+    <h2>Beans</h2>
+    <p>中煎り・中深煎り・深煎りの3種類をラインナップ。</p>
+  </section>
+
+  <!-- Roaster -->
+  <section id="roaster">
+    <img src="assets/roaster.jpg" class="section-img" alt="">
+    <h2>Roaster</h2>
+    <p>横浜の小さな焙煎所から、丁寧に焼き上げています。</p>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop">
+    <h2>Online Shop</h2>
+    <p>最後までスクロールありがとうございます。</p>
+    <a class="shop-link" href="https://yourshop.myshopify.com" target="_blank">ショップを見る</a>
+  </section>
+
+  <script>
+    // Intersection Observer for fade-in sections
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+</html>
